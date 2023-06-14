@@ -120,15 +120,35 @@ TagsTable |   |   |
   | CommunityId | UUID |
   | type | enum |
   |   |   |  
-Rewards |   |   |
+Rewards|   |   | Things to be awarded
   | RewardID | UUID |  
   | reward | String |
-  |   |   |  
-RewardsTable |   |   |
+  | minimumrequirements | int |
+  |   |   |
+RewardedThing \<-\> Rewards |   |   | An award given to a post, comment, user, etc
   | RewardID | UUID |  
   | RewardedID | UUID |
-  | type | enum |
   |   |   |  
+Rewards \<-\> RewardRequirements |   |   | Things necessary to be able to award
+  | RewardID | UUID |  
+  | RequirementID | UUID |
+  | type | enum 
+  |   |   |  
+Users \<-\> RewardRequirements|   |   | You have accomplished the thing necessary to award
+  | RewardID | UUID |  
+  | UserID | UUID |
+  |   |   |  
+RewardRequirements|   |   |  Requirement necessary for a given award to be awarded
+  | RequirementID | UUID |  
+  | Description | string |
+  | mandatory | boolean |
+  |   |   |
+Reports |   |   |
+  | ReportID | UUID |
+  | ReporterID | UUID |
+  | ReportedID | UUID |
+  | Body | string |
+  |   |   | 
 Message |   |   |
   | ID | UUID |  
   | messageList | MessageList |    
