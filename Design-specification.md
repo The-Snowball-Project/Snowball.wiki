@@ -37,19 +37,29 @@ Object Name | Field Name | Field Type | notes
 User |   |   |  
   | UserID | UUID | pg extension for creating UUIDs
   | Name | String | varchar(24)?
+  | LastActed | timestamp 
+  | joined | timestamp 
   | Bio | String | varchar(512)?
   | Comments Score | Signed Integer |  
   | Posts Score | Signed Integer |  
+  | Comments | List<Comments> |  
+  | Posts | List<Posts> |  
   | Messages | List<Message_list> |  
   | Hidden Messages | List<Message_list> |  
-  | Blocked Users | List<Users> |  
-  | Blocked Communities | List<Community> |  
   | Awards | List<Award> |  
+  | allowedMessages | Boolean |  
   |   |   |  
 Community |   |   |  
   | CommunityID | UUID |  
   | Name | String | varchar(24)?
   | Description | String | varchar(512)?
+  | population | number 
+  | requiresApproval | boolean |  
+  |   |   |  
+Blocked |   |   |  
+  | blockedID | UUID |  
+  | blockeeID | UUID | 
+  | type | enum | post community or user | 
   |   |   |  
 Community Roster Entry |   |   |  
   | UserID | UUID | Ref<User>
@@ -66,6 +76,7 @@ Post |   |   |  
   | PostID | UUID |  
   | Type | Enum |  
   | Title | String | varchar(48)?
+  | Url | string | varchar(1024)  
   | Body | String | varchar(2048) or some other large limit (otherwise a potential DOS attack) - Postgres TEXT type is quite large but
   | Rating | Integer | net upvotes (upvotes - downvotes)
   | Author | UUID | Ref<User>
@@ -73,6 +84,11 @@ Post |   |   |  
   | Comments | List<Comment> |  
   | Is Locked | Boolean |  
   | Is Archived | Boolean |  
+  | CommunityID | UUID |  
+  | is Approved | boolean |  
+  | Last Edited | time |  
+  | Is Deleted | boolean |  
+  | Is user Deleted | boolean |  
   |   |   |  
 Comment |   |   |  
   | CommentID | UUID |  
@@ -82,16 +98,36 @@ Comment |   |   |  
   | Rating | Integer | separate upvotes/downvotes? (same as posts)
   | Date Posted | Date/Time |  
   | Parent Comment | Comment | ensure this can’t link to any comments before it at all, otherwise recursion
-  | Is Locked | Boolean |  
-  | Is Archived | Boolean |  
+  | Is Approved | boolean |  
+  | Last Edited | time |  
+  | Is Deleted | boolean |  
+  | Is user Deleted | boolean |  
   | Up Votes | Integer | or some equiv `to keep track?
   | Down Votes | Integer | or some equiv to keep track?
   |   |   |  
 MessageList |   |   |
   | MessageListID | UUID |  
   | Sender | User |  
-  | Receivers | List<User> |  
+  | users | List<User> |  
   | Messages | List<Message> |  
+  |   |   |  
+Tags |   |   |
+  | TagID | UUID |  
+  | Tag | String |
+  |   |   |  
+TagsTable |   |   |
+  | TagID | UUID |  
+  | CommunityId | UUID |
+  | type | enum |
+  |   |   |  
+Rewards |   |   |
+  | RewardID | UUID |  
+  | reward | String |
+  |   |   |  
+RewardsTable |   |   |
+  | RewardID | UUID |  
+  | RewardedID | UUID |
+  | type | enum |
   |   |   |  
 Message |   |   |
   | ID | UUID |  
@@ -101,5 +137,5 @@ Message |   |   |
   | Content | String | varchar( some appropriately large number?)
   |   |   |  
 Mod queue | //to do |   |  
-Awards | //to do |   |  
+
 
