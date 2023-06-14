@@ -62,14 +62,14 @@ Blocked |   |   |  
   | type | enum | post community or user | 
   |   |   |  
 Community Roster Entry |   |   |  
-  | UserID | UUID | Ref<User>
-  | CommunityID | UUID | Ref<Community>
+  | UserID | UUID | Ref\<User\>
+  | CommunityID | UUID | Ref\<Community\>
   | Admin | Boolean |  
   | Banned | Boolean |  
   |   |   |  
 Vote |   |   | Unique index on combination UserID + PostID
-  | UserID | UUID | Ref<User>
-  | PostID | UUID | Ref<Post>
+  | UserID | UUID | Ref\<User\>
+  | PostID | UUID | Ref\<Post\>
   | VoteValue | Boolean |  
   |   |   |  
 Post |   |   |  
@@ -79,7 +79,7 @@ Post |   |   |  
   | Url | string | varchar(1024)  
   | Body | String | varchar(2048) or some other large limit (otherwise a potential DOS attack) - Postgres TEXT type is quite large but
   | Rating | Integer | net upvotes (upvotes - downvotes)
-  | Author | UUID | Ref<User>
+  | Author | UUID | Ref\<User\>
   | Date Posted | Date/Time |  
   | Comments | List<Comment> |  
   | Is Locked | Boolean |  
@@ -157,5 +157,3 @@ Message |   |   |
   | Content | String | varchar( some appropriately large number?)
   |   |   |  
 Mod queue | //to do |   |  
-
-
