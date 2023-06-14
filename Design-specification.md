@@ -35,13 +35,13 @@ Not decided yet
 Object Name | Field Name | Field Type | notes
 -- | -- | -- | --
 User |   |   |  
-  | UserID | UUID | pg extension for creating UUIDs
-  | Name | String | varchar(24)?
-  | LastActed | timestamp 
-  | joined | timestamp 
-  | Bio | String | varchar(512)?
-  | Comments Score | Signed Integer |  
-  | Posts Score | Signed Integer |  
+  | UserID | UUID | 
+  | Name | String | varchar(32)?
+  | LastActed | Date/Time 
+  | joined | Date/Time 
+  | Bio | String | varchar(10,000)?
+  | Comments Score | Integer | signed Integer 32 |  
+  | Posts Score | Integer | signed Integer 32 |  
   | Comments | List<Comments> |  
   | Posts | List<Posts> |  
   | Messages | List<Message_list> |  
@@ -51,9 +51,9 @@ User |   |   |  
   |   |   |  
 Community |   |   |  
   | CommunityID | UUID |  
-  | Name | String | varchar(24)?
-  | Description | String | varchar(512)?
-  | population | number 
+  | Name | String | varchar(100)?
+  | Description | String | varchar(10,000)?
+  | population | Integer | Unsigned Integer 32
   | requiresApproval | boolean |  
   |   |   |  
 Blocked |   |   |  
@@ -75,10 +75,10 @@ Vote |   |   | Unique index on combination UserID + PostID
 Post |   |   |  
   | PostID | UUID |  
   | Type | Enum |  
-  | Title | String | varchar(48)?
-  | Url | string | varchar(1024)  
-  | Body | String | varchar(2048) or some other large limit (otherwise a potential DOS attack) - Postgres TEXT type is quite large but
-  | Rating | Integer | net upvotes (upvotes - downvotes)
+  | Title | String | varchar(128)?
+  | Url | string | varchar(4096)  
+  | Body | String | varchar(40,000)
+  | Rating | Integer | signed integer 32
   | Author | UUID | Ref\<User\>
   | Date Posted | Date/Time |  
   | Comments | List<Comment> |  
@@ -86,24 +86,24 @@ Post |   |   |  
   | Is Archived | Boolean |  
   | CommunityID | UUID |  
   | is Approved | boolean |  
-  | Last Edited | time |  
-  | Is Deleted | boolean |  
-  | Is user Deleted | boolean |  
+  | Last Edited | Date/Time |  
+  | Is Deleted | Boolean |  
+  | Is user Deleted | Boolean |  
   |   |   |  
 Comment |   |   |  
   | CommentID | UUID |  
-  | Post | Post |  
-  | Author | User |  
-  | Body | String | varchar(1024) or some other large limit (maybe same as post bodies?)
-  | Rating | Integer | separate upvotes/downvotes? (same as posts)
+  | Post | Post |  UUID
+  | Author | User |  UUID
+  | Body | String | varchar(40,000)
+  | Rating | Integer | signed Integer 32
   | Date Posted | Date/Time |  
-  | Parent Comment | Comment | ensure this can’t link to any comments before it at all, otherwise recursion
-  | Is Approved | boolean |  
-  | Last Edited | time |  
-  | Is Deleted | boolean |  
-  | Is user Deleted | boolean |  
-  | Up Votes | Integer | or some equiv `to keep track?
-  | Down Votes | Integer | or some equiv to keep track?
+  | Parent Comment | Comment | 
+  | Is Approved | Boolean |  
+  | Last Edited | Date/Time |  
+  | Is Deleted | Boolean |  
+  | Is user Deleted | Boolean |  
+  | Up Votes | Integer | unsigned Integer 32 |
+  | Down Votes | Integer | unsigned Integer 32 |
   |   |   |  
 MessageList |   |   |
   | MessageListID | UUID |  
@@ -113,17 +113,17 @@ MessageList |   |   |
   |   |   |  
 Tags |   |   |
   | TagID | UUID |  
-  | Tag | String |
+  | Tag | String | varchar(255)
   |   |   |  
 TagsTable |   |   |
   | TagID | UUID |  
-  | CommunityId | UUID |
-  | type | enum |
+  | taggedID | UUID | it'll be fine...
+  | type | enum | community or post or whatever
   |   |   |  
 Rewards|   |   | Things to be awarded
   | RewardID | UUID |  
-  | reward | String |
-  | minimumrequirements | int |
+  | reward | String | varchar(255)
+  | minimumrequirements | int | unsigned Integer 32
   |   |   |
 RewardedThing \<-\> Rewards |   |   | An award given to a post, comment, user, etc
   | RewardID | UUID |  
@@ -140,20 +140,21 @@ Users \<-\> RewardRequirements|   |   | You have accomplished the thing necess
   |   |   |  
 RewardRequirements|   |   |  Requirement necessary for a given award to be awarded
   | RequirementID | UUID |  
-  | Description | string |
+  | Description | string | varchar(2048)
   | mandatory | boolean |
   |   |   |
 Reports |   |   |
   | ReportID | UUID |
   | ReporterID | UUID |
   | ReportedID | UUID |
-  | Body | string |
+  | Body | string | varchar(2048) |
   |   |   | 
 Message |   |   |
   | ID | UUID |  
   | messageList | MessageList |    
   | Author | User |  
   | Timestamp | Timestamp |  
-  | Content | String | varchar( some appropriately large number?)
+  | Content | String | varchar(40,000)
   |   |   |  
 Mod queue | //to do |   |  
+
